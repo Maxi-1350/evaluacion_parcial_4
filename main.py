@@ -101,3 +101,77 @@ def eliminar_pelicula(lista):
     else:
         print("La pelicula no se encuentra registrada.")
         Agrego funciones para registrar buscar y eliminar peliculas
+
+
+# Funcion para actualizar la disponibilidad
+def actualizar_disponibilidad(lista):
+    for pelicula in lista:
+        if pelicula["calificacion"] >= 7.0:
+            pelicula["disponible"] = True
+        else:
+            pelicula["disponible"] = False
+
+    print("Disponibilidad actualizada correctamente.")
+
+
+# Funcion para mostrar todas las peliculas
+def mostrar_peliculas(lista):
+    actualizar_disponibilidad(lista)
+
+    print("\n=== LISTA DE PELICULAS ===")
+
+    if len(lista) == 0:
+        print("No hay peliculas registradas.")
+        return
+
+    for pelicula in lista:
+        print("\nTitulo:", pelicula["titulo"])
+        print("Duracion:", pelicula["duracion"])
+        print("Calificacion:", pelicula["calificacion"])
+
+        if pelicula["disponible"]:
+            print("Estado: DISPONIBLE")
+        else:
+            print("Estado: NO RECOMENDADA")
+
+        print("********************************************")
+
+
+# Programa principal
+def main():
+    lista_peliculas = []
+
+    while True:
+        mostrar_menu()
+        opcion = leer_opcion()
+
+        if opcion == 1:
+            agregar_pelicula(lista_peliculas)
+
+        elif opcion == 2:
+            titulo = input("Ingrese el titulo que desea buscar: ")
+            posicion = buscar_pelicula(lista_peliculas, titulo)
+
+            if posicion != -1:
+                print("Pelicula encontrada en posicion:", posicion)
+                print(lista_peliculas[posicion])
+            else:
+                print("La pelicula no se encuentra registrada.")
+
+        elif opcion == 3:
+            eliminar_pelicula(lista_peliculas)
+
+        elif opcion == 4:
+            actualizar_disponibilidad(lista_peliculas)
+
+        elif opcion == 5:
+            mostrar_peliculas(lista_peliculas)
+
+        elif opcion == 6:
+            print("Gracias por usar el sistema. Vuelva Pronto")
+            break
+
+
+if __name__ == "__main__":
+    main()
+agrego parte final de mi codigo python
