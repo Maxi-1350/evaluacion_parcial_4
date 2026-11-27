@@ -49,3 +49,55 @@ def leer_opcion():
         except ValueError:
             print("Debe ingresar un numero entero.")
 creo estructura inicial y funciones
+
+
+# Funcion para agregar una pelicula
+def agregar_pelicula(lista):
+    titulo = input("Ingrese el titulo: ")
+
+    if not validar_titulo(titulo):
+        print("Error: titulo no valido.")
+        return
+
+    duracion = input("Ingrese la duracion en minutos: ")
+
+    if not validar_duracion(duracion):
+        print("Error: duracion no valida.")
+        return
+
+    calificacion = input("Ingrese la calificacion (0.0 a 10.0): ")
+
+    if not validar_calificacion(calificacion):
+        print("Error: calificacion no valida.")
+        return
+
+    pelicula = {
+        "titulo": titulo.strip(),
+        "duracion": int(duracion),
+        "calificacion": float(calificacion),
+        "disponible": False
+    }
+
+    lista.append(pelicula)
+    print("Pelicula agregada correctamente.")
+
+
+# Funcion para buscar una pelicula
+def buscar_pelicula(lista, titulo):
+    for posicion in range(len(lista)):
+        if lista[posicion]["titulo"] == titulo:
+            return posicion
+    return -1
+
+
+# Funcion para eliminar una pelicula
+def eliminar_pelicula(lista):
+    titulo = input("Ingrese el titulo que desea eliminar: ")
+    posicion = buscar_pelicula(lista, titulo)
+
+    if posicion != -1:
+        lista.pop(posicion)
+        print("Pelicula eliminada correctamente.")
+    else:
+        print("La pelicula no se encuentra registrada.")
+        Agrego funciones para registrar buscar y eliminar peliculas
